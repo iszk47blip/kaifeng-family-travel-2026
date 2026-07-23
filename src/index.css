@@ -1,0 +1,76 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-rice-100 text-ink-800 font-sans antialiased;
+    background-image: radial-gradient(circle at 20% 30%, rgba(180,160,130,0.05) 0, transparent 40%),
+                      radial-gradient(circle at 80% 70%, rgba(124,152,133,0.05) 0, transparent 40%);
+    min-height: 100vh;
+  }
+  h1, h2, h3, h4 {
+    @apply font-serif;
+  }
+}
+
+@layer components {
+  /* 卡片 */
+  .card {
+    @apply bg-rice-50/80 backdrop-blur-sm rounded-2xl shadow-card border border-rice-200/60;
+  }
+  .card-pressable {
+    @apply card transition-all duration-300 active:scale-[0.98] active:shadow-cardHover;
+  }
+  /* 标题装饰 - 宋式分隔线 */
+  .song-divider {
+    @apply flex items-center gap-3 text-celadon-600;
+  }
+  .song-divider::before,
+  .song-divider::after {
+    content: '';
+    @apply flex-1 h-px bg-gradient-to-r from-transparent via-celadon-300 to-transparent;
+  }
+  /* 印章式标签 */
+  .seal {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded text-xs font-serif tracking-wider;
+  }
+  .seal-ochre {
+    @apply seal bg-ochre-500/10 text-ochre-600 border border-ochre-500/20;
+  }
+  .seal-celadon {
+    @apply seal bg-celadon-500/10 text-celadon-600 border border-celadon-500/20;
+  }
+  .seal-tea {
+    @apply seal bg-tea-500/10 text-tea-600 border border-tea-500/20;
+  }
+  /* 章节标题 */
+  .section-title {
+    @apply font-serif text-lg text-ink-800 tracking-wide;
+  }
+}
+
+@layer utilities {
+  .safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  .safe-top {
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+  /* 隐藏滚动条 */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  /* 文字渐隐 */
+  .text-fade-bottom {
+    -webkit-mask-image: linear-gradient(to bottom, black 80%, transparent);
+    mask-image: linear-gradient(to bottom, black 80%, transparent);
+  }
+}
