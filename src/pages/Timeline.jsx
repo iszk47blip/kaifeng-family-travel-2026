@@ -13,7 +13,7 @@ export default function Timeline() {
       <PageHeader title="每日行程" subtitle="6天5晚 · 汴京之旅" accent="celadon" back={false} />
 
       {/* 日期选择 - 横向滚动 */}
-      <div className="sticky top-[57px] z-30 bg-rice-100/85 backdrop-blur-md border-b border-rice-200/60">
+      <div className="sticky top-[calc(57px+env(safe-area-inset-top))] z-30 bg-rice-100/85 backdrop-blur-md border-b border-rice-200/60">
         <div className="flex gap-2 px-4 py-3 overflow-x-auto no-scrollbar">
           {timeline.map((d) => {
             const active = d.day === activeDay

@@ -6,6 +6,10 @@ export default {
   ],
   theme: {
     extend: {
+      opacity: {
+        8: '0.08',
+        12: '0.12',
+      },
       colors: {
         // 宋代美学色彩系统
         rice: {

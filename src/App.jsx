@@ -4,6 +4,10 @@ import Dashboard from './pages/Dashboard'
 import Timeline from './pages/Timeline'
 import Wansuishan from './pages/Wansuishan'
 import Qingming from './pages/Qingming'
+import Food from './pages/Food'
+import Checklist from './pages/Checklist'
+import Pitfalls from './pages/Pitfalls'
+import Journal from './pages/Journal'
 
 export default function App() {
   return (
@@ -13,6 +17,10 @@ export default function App() {
         <Route path="/timeline" element={<Timeline />} />
         <Route path="/wansuishan" element={<Wansuishan />} />
         <Route path="/qingming" element={<Qingming />} />
+        <Route path="/food" element={<Food />} />
+        <Route path="/checklist" element={<Checklist />} />
+        <Route path="/pitfalls" element={<Pitfalls />} />
+        <Route path="/journal" element={<Journal />} />
       </Route>
     </Routes>
   )

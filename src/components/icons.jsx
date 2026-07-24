@@ -94,6 +94,41 @@ export const IconSparkle = ({ className }) => (
   </I>
 )
 
+export const IconBowl = ({ className }) => (
+  <I className={className}>
+    <path d="M3 11h18a9 9 0 0 1-18 0Z" />
+    <path d="M7 11a5 5 0 0 1 10 0" />
+    <path d="M12 3v3" />
+  </I>
+)
+
+export const IconShield = ({ className }) => (
+  <I className={className}>
+    <path d="M12 2 4 5v6c0 5 3.5 8 8 11 4.5-3 8-6 8-11V5l-8-3Z" />
+    <path d="m9 12 2 2 4-4" />
+  </I>
+)
+
+export const IconBook = ({ className }) => (
+  <I className={className}>
+    <path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5Z" />
+    <path d="M4 19a2 2 0 0 1 2-2h13" />
+    <path d="M9 7h6M9 11h4" />
+  </I>
+)
+
+export const IconStar = ({ className, filled = false, style }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill={filled ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" className={className} style={style}>
+    <path d="m12 3 2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.8 6.6 19.5l1.2-6L3.3 9.3l6.1-.7L12 3Z" />
+  </svg>
+)
+
+export const IconCheck = ({ className }) => (
+  <I className={className}>
+    <path d="m5 12 5 5 9-10" />
+  </I>
+)
+
 // 导航图标映射
 export const navIcons = {
   home: IconHome,
@@ -114,4 +149,7 @@ export const quickLinkIcons = {
   mountain: IconMountain,
   lantern: IconLantern,
   list: IconList,
+  bowl: IconBowl,
+  shield: IconShield,
+  book: IconBook,
 }

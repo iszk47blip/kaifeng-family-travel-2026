@@ -1,29 +1,19 @@
 import { useState } from 'react'
 import { qingming } from '../data/qingming'
 import PageHeader, { SectionTitle } from '../components/PageHeader'
-import { IconClock, IconPin, IconLantern } from '../components/icons'
+import { IconLantern } from '../components/icons'
 
 const tipTypeStyle = {
-  票务: 'text-ochre-600 bg-ochre-500/8',
+  排队: 'text-ochre-600 bg-ochre-500/8',
+  节奏: 'text-celadon-600 bg-celadon-500/8',
   着装: 'text-celadon-600 bg-celadon-500/8',
   安全: 'text-ochre-500 bg-ochre-500/8',
-  节奏: 'text-celadon-600 bg-celadon-500/8',
-  补给: 'text-tea-600 bg-tea-500/8',
-  返程: 'text-celadon-600 bg-celadon-500/8',
-}
-
-const spotTagStyle = {
-  黄金机位: 'bg-ochre-500/15 text-ochre-600 border-ochre-500/25',
-  古风: 'bg-celadon-500/12 text-celadon-600 border-celadon-500/25',
-  意境: 'bg-tea-500/12 text-tea-600 border-tea-500/25',
-  亲子: 'bg-ochre-500/12 text-ochre-500 border-ochre-500/25',
 }
 
 export default function Qingming() {
   const [tab, setTab] = useState('route')
   const tabs = [
-    { id: 'route', label: '夜游动线' },
-    { id: 'dream', label: '东京梦华' },
+    { id: 'route', label: '夜游路线' },
     { id: 'tips', label: '亲子贴士' },
   ]
 
@@ -32,8 +22,7 @@ export default function Qingming() {
       <PageHeader title={qingming.title} subtitle={qingming.subtitle} accent="ochre" back={false} />
 
       {/* 夜色封面 */}
-      <div className="relative h-44 overflow-hidden bg-gradient-to-b from-ink-800 via-ink-800/90 to-ochre-600/30">
-        {/* 星点 */}
+      <div className="relative h-40 overflow-hidden bg-gradient-to-b from-ink-800 via-ink-800/90 to-ochre-600/30">
         <div className="absolute inset-0">
           {[...Array(18)].map((_, i) => (
             <span
@@ -49,14 +38,12 @@ export default function Qingming() {
             />
           ))}
         </div>
-        {/* 灯笼 */}
         <div className="absolute top-6 left-6 text-ochre-400/40">
           <IconLantern className="w-10 h-10" />
         </div>
         <div className="absolute top-10 right-10 text-ochre-400/30">
           <IconLantern className="w-7 h-7" />
         </div>
-        {/* 水面倒影线 */}
         <div className="absolute bottom-0 left-0 right-0 h-12 bg-gradient-to-t from-ochre-600/20 to-transparent" />
         <svg className="absolute bottom-0 left-0 w-full h-8 text-ochre-400/20" viewBox="0 0 400 40" fill="none" stroke="currentColor" strokeWidth="1">
           <path d="M0 20 Q50 10 100 20 T200 20 T300 20 T400 20" />
@@ -111,7 +98,7 @@ export default function Qingming() {
             ))}
           </div>
 
-          {/* 夜游动线 */}
+          {/* 夜游路线 - 重点展示 */}
           {tab === 'route' && (
             <div className="relative pl-2">
               <div className="absolute left-[22px] top-2 bottom-2 w-px bg-gradient-to-b from-ochre-500/50 to-ochre-400/15" />
@@ -128,41 +115,15 @@ export default function Qingming() {
                       </div>
                       <p className="font-serif text-sm text-ink-800 mt-1">{r.title}</p>
                       <p className="text-xs text-ink-700/55 mt-1 leading-relaxed">{r.desc}</p>
+                      {r.tip && (
+                        <p className="text-[11px] text-ochre-600/80 mt-2 flex items-start gap-1">
+                          <span className="shrink-0">»</span>
+                          <span>{r.tip}</span>
+                        </p>
+                      )}
                     </div>
                   </div>
                 ))}
-              </div>
-            </div>
-          )}
-
-          {/* 东京梦华详解 */}
-          {tab === 'dream' && (
-            <div className="space-y-3">
-              <div className="card p-4 bg-gradient-to-br from-ink-800/95 to-ochre-600/40 border-ochre-500/20">
-                <div className="flex items-center gap-2 mb-2">
-                  <IconLantern className="w-5 h-5 text-ochre-400" />
-                  <h3 className="font-serif text-base text-rice-100">{qingming.dreamShow.name}</h3>
-                </div>
-                <p className="text-xs text-rice-200/80 leading-relaxed">{qingming.dreamShow.desc}</p>
-                <div className="flex items-center gap-4 mt-3 text-[11px] text-rice-200/60">
-                  <span className="flex items-center gap-1">
-                    <IconClock className="w-3 h-3" /> {qingming.dreamShow.duration}
-                  </span>
-                  <span className="flex items-center gap-1">
-                    <IconPin className="w-3 h-3" /> {qingming.dreamShow.location}
-                  </span>
-                </div>
-              </div>
-              <div className="card p-4">
-                <p className="font-serif text-sm text-ink-800 mb-2.5">观演贴士</p>
-                <div className="space-y-2">
-                  {qingming.dreamShow.tips.map((t, i) => (
-                    <div key={i} className="flex items-start gap-2">
-                      <span className="text-ochre-500 text-xs mt-0.5">◆</span>
-                      <p className="text-xs text-ink-700/70 leading-relaxed flex-1">{t}</p>
-                    </div>
-                  ))}
-                </div>
               </div>
             </div>
           )}
@@ -180,40 +141,6 @@ export default function Qingming() {
               ))}
             </div>
           )}
-        </section>
-
-        {/* 拍照机位 */}
-        <section>
-          <SectionTitle sub="夜色阑珊，留影汴京">拍照机位</SectionTitle>
-          <div className="grid grid-cols-2 gap-3">
-            {qingming.photoSpots.map((s) => (
-              <div key={s.name} className="card p-3.5">
-                <div className="flex items-start justify-between gap-2">
-                  <p className="font-serif text-sm text-ink-800">{s.name}</p>
-                </div>
-                <p className="text-[11px] text-ink-700/55 mt-1 leading-relaxed">{s.desc}</p>
-                <span className={`inline-block mt-2 text-[10px] px-1.5 py-0.5 rounded border font-serif ${spotTagStyle[s.tag]}`}>
-                  {s.tag}
-                </span>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* 夜市小吃 */}
-        <section>
-          <SectionTitle sub="灯火市井，人间烟火">夜市小吃</SectionTitle>
-          <div className="space-y-2.5">
-            {qingming.food.map((f) => (
-              <div key={f.name} className="card p-3.5 flex items-center justify-between">
-                <div className="flex-1 min-w-0">
-                  <p className="font-serif text-sm text-ink-800">{f.name}</p>
-                  <p className="text-[11px] text-ink-700/55 mt-0.5">{f.desc}</p>
-                </div>
-                <span className="seal-ochre shrink-0 ml-2">{f.tag}</span>
-              </div>
-            ))}
-          </div>
         </section>
       </div>
     </div>
