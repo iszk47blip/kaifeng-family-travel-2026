@@ -12,6 +12,10 @@ dist
 dist-ssr
 *.local
 
+# Local agent and browser artifacts
+.claude/worktrees/
+.playwright-mcp/
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
